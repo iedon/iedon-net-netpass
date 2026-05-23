@@ -1,0 +1,15 @@
+version: "2"
+sql:
+  - engine: "mysql"
+    schema: "sql/schema.sqlc.sql"
+    queries: "sql/queries/"
+    gen:
+      go:
+        package: "dbgen"
+        out: "internal/db/dbgen"
+        emit_interface: true
+        emit_json_tags: true
+        emit_empty_slices: true
+        emit_prepared_queries: false
+        rename:
+          na: "Nas"

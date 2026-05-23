@@ -1,0 +1,72 @@
+{
+  "server": {
+    "listen": "0.0.0.0:8080",
+    "unixSocket": "",
+    "baseURL": "https://netpass.example.com",
+    "tls": { "certFile": "", "keyFile": "" },
+    "trustedProxyHeader": "X-Forwarded-For",
+    "webRoot": "web/dist",
+    "shutdownTimeoutSec": 15
+  },
+  "branding": {
+    "networkName": "iEdon-Net",
+    "footerText": "Copyright © 2026 iEdon. All rights reserved.",
+    "defaultLocale": "en-US",
+    "supportedLocales": ["en-US", "zh-CN", "zh-TW", "ja-JP"]
+  },
+  "database": {
+    "dsn": "user:pass@tcp(127.0.0.1:3306)/freeradius?parseTime=true&loc=Local&charset=utf8mb4",
+    "maxOpenConns": 25,
+    "maxIdleConns": 10,
+    "connMaxLifetimeSec": 1800,
+    "connMaxIdleTimeSec": 300
+  },
+  "oidc": {
+    "issuer": "https://authentik/application/o/netpass/",
+    "clientID": "xxx",
+    "clientSecret": "xxx",
+    "redirectPath": "/auth/callback",
+    "scopes": ["openid", "profile", "email"],
+    "usernameClaim": "preferred_username",
+    "displayNameClaim": "name",
+    "emailClaim": "email"
+  },
+  "session": {
+    "cookieName": "netpass_session",
+    "secret": "must-be-32-bytes-or-longer-random-secret",
+    "secure": true,
+    "httpOnly": true,
+    "sameSite": "Lax",
+    "path": "/",
+    "ttlSec": 86400,
+    "refreshIntervalSec": 900
+  },
+  "authz": {
+    "adminGroups": ["authentik Admins"],
+    "userGroups": ["Wi-Fi Users", "VPN Users"]
+  },
+  "authentik": {
+    "basePath": "https://authentik/api/v3",
+    "token": "service-account-api-token",
+    "syncGroups": ["Wi-Fi Users", "VPN Users"],
+    "pageSize": 100,
+    "requestTimeoutSec": 30
+  },
+  "sync": {
+    "intervalSec": 300,
+    "runOnStartup": true,
+    "batchSize": 500,
+    "lockTimeoutSec": 600,
+    "maxDeleteRatio": 0.5
+  },
+  "password": {
+    "minLength": 6,
+    "requireLower": true,
+    "requireUpper": true,
+    "requireDigit": true,
+    "requireSymbol": false,
+    "attribute": "Cleartext-Password",
+    "op": ":="
+  },
+  "log": { "level": "info", "format": "json" }
+}

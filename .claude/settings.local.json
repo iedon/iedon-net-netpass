@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\iedon\\\\Projects\\\\iedon-net-frontend\" && ls -la && echo \"---PACKAGEJSON---\" && cat package.json 2>/dev/null | head -60)",
+      "Read(//c/Users/iedon/Projects/iedon-net-frontend/**)",
+      "Bash(go version *)",
+      "Bash(sqlc version *)",
+      "Bash(bun --version)",
+      "Bash(docker --version)",
+      "Bash(go install *)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(go env *)",
+      "Bash(go mod *)",
+      "Bash(go get *)",
+      "Bash(go build *)",
+      "Bash(echo \"build_exit=$?\")",
+      "Bash(go vet *)",
+      "Bash(echo \"vet_exit=$?\")",
+      "Bash(echo \"tidy_exit=$?\")",
+      "Bash(curl -s -m 15 -H 'Authorization: Bearer VFCD4OoUb0qhXkfHOhSN92q4IYGTtFEg6lTr4YLLGIE4YJHTEecD8SJ2kAwR' http://172.23.91.137/api/v3/core/users/?page_size=1)",
+      "Bash(curl -s -m 20 -o /dev/null -w '%{http_code}\\\\n' -H 'Authorization: Bearer VFCD4OoUb0qhXkfHOhSN92q4IYGTtFEg6lTr4YLLGIE4YJHTEecD8SJ2kAwR' https://id.iedon.com/api/v3/core/users/?page_size=1)",
+      "Bash(curl -s -m 20 -H 'Authorization: Bearer VFCD4OoUb0qhXkfHOhSN92q4IYGTtFEg6lTr4YLLGIE4YJHTEecD8SJ2kAwR' https://id.iedon.com/api/v3/core/users/?page_size=1)",
+      "Bash(curl -s -m 20 -H 'Authorization: Bearer VFCD4OoUb0qhXkfHOhSN92q4IYGTtFEg6lTr4YLLGIE4YJHTEecD8SJ2kAwR' https://id.iedon.com/api/v3/core/users/?username=acgotaku311)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('count',d['pagination']['count']\\); [print\\(u['username'],'->',[g['name'] for g in u['groups_obj']]\\) for u in d['results']]\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('count',d['pagination']['count'],'total_pages',d['pagination']['total_pages']\\); [print\\(' ',u['username']\\) for u in d['results']]\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(' ',g['name']\\) for g in d['results']]\")",
+      "Bash(timeout 8 bash -c '\\(exec 3<>/dev/tcp/172.23.91.133/3306\\) && echo OPEN || echo FAIL')",
+      "Bash(go run *)",
+      "Bash(echo \"build=$?\")",
+      "Bash(echo \"vet=$?\")",
+      "Bash(go test *)",
+      "Bash(echo \"test=$?\")",
+      "Bash(curl -s -m 15 -H 'Authorization: Bearer __TRACKED_VAR__' __TRACKED_VAR__/core/users/?username=__TRACKED_VAR__)",
+      "Bash(bun install *)",
+      "Bash(bun run *)",
+      "Bash(bun add *)",
+      "Bash(make build *)"
+    ]
+  }
+}

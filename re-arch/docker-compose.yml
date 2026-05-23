@@ -1,0 +1,16 @@
+services:
+  netpass:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: netpass:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # Provide config.json (with "webRoot": "/web/dist") read-only.
+      - ./config.json:/config/config.json:ro
+      # TLS certs, if config.server.tls is set:
+      # - ./certs:/certs:ro
+    # The MySQL (FreeRADIUS) database is external and referenced via
+    # config.database.dsn; no db service is defined here.
