@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, reactive, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api, type Meta } from '../../api/client'
 import type { RadacctView } from '../../api/types'
 import { bytes, datetime, duration } from '../../format'
 import { useToast } from '../../composables/useToast'
 import Pagination from '../../components/Pagination.vue'
+import Modal from '../../components/Modal.vue'
 
 const { t } = useI18n()
 const toast = useToast()
@@ -14,6 +15,20 @@ const rows = ref<RadacctView[]>([])
 const meta = ref<Meta>({ page: 1, pageSize: 20, total: 0 })
 const page = ref(1)
 const loading = ref(false)
+const showCreate = ref(false)
+const saving = ref(false)
+
+const emptyForm = () => ({
+  username: '',
+  nasIpAddress: '',
+  framedIp: '',
+  callingMac: '',
+  startTime: '',
+  stopTime: '',
+  inputOctets: 0,
+  outputOctets: 0,
+})
+const createForm = reactive(emptyForm())
 
 async function load() {
   loading.value = true
@@ -40,6 +55,25 @@ async function remove(row: RadacctView) {
   }
 }
 
+function openCreate() {
+  Object.assign(createForm, emptyForm())
+  showCreate.value = true
+}
+
+async function submitCreate() {
+  saving.value = true
+  try {
+    await api.post('/api/admin/radacct', { ...createForm })
+    toast.success(t('common.create'))
+    showCreate.value = false
+    await load()
+  } catch (e) {
+    toast.error((e as Error).message)
+  } finally {
+    saving.value = false
+  }
+}
+
 function changePage(n: number) {
   page.value = n
   load()
@@ -50,6 +84,7 @@ function changePage(n: number) {
   <div>
     <div class="toolbar">
       <h1 class="page-heading" style="margin:0;flex:1">{{ t('nav.radacct') }}</h1>
+      <button class="btn btn-sm btn-primary" @click="openCreate">{{ t('common.create') }}</button>
       <button class="btn btn-sm btn-secondary" @click="load">{{ t('common.refresh') }}</button>
     </div>
 
@@ -89,5 +124,30 @@ function changePage(n: number) {
     </div>
 
     <Pagination :page="meta.page" :page-size="meta.pageSize" :total="meta.total" @update:page="changePage" />
+
+    <Modal v-if="showCreate" :title="t('common.create')" @close="showCreate = false">
+      <div class="form-grid">
+        <label class="form-label">{{ t('fields.username') }}</label>
+        <input class="form-input" v-model="createForm.username" />
+        <label class="form-label">{{ t('fields.nasIp') }}</label>
+        <input class="form-input" v-model="createForm.nasIpAddress" />
+        <label class="form-label">{{ t('fields.framedIp') }}</label>
+        <input class="form-input" v-model="createForm.framedIp" />
+        <label class="form-label">{{ t('fields.mac') }}</label>
+        <input class="form-input" v-model="createForm.callingMac" />
+        <label class="form-label">{{ t('fields.startTime') }}</label>
+        <input class="form-input" type="datetime-local" v-model="createForm.startTime" />
+        <label class="form-label">{{ t('fields.stopTime') }}</label>
+        <input class="form-input" type="datetime-local" v-model="createForm.stopTime" />
+        <label class="form-label">{{ t('fields.input') }}</label>
+        <input class="form-input" type="number" min="0" v-model.number="createForm.inputOctets" />
+        <label class="form-label">{{ t('fields.output') }}</label>
+        <input class="form-input" type="number" min="0" v-model.number="createForm.outputOctets" />
+      </div>
+      <template #footer>
+        <button class="btn btn-secondary" @click="showCreate = false">{{ t('common.cancel') }}</button>
+        <button class="btn btn-primary" :disabled="saving" @click="submitCreate">{{ t('common.save') }}</button>
+      </template>
+    </Modal>
   </div>
 </template>
